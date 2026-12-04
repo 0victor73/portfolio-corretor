@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { properties } from "@/data/properties";
-import { site } from "@/config/site";
+import { pagePath, site } from "@/config/site";
 import { PropertyExplorer } from "@/components/property/PropertyExplorer";
 import { RevealText } from "@/components/ui/RevealText";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -9,7 +9,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 export const metadata: Metadata = {
   title: "Imóveis à venda e para alugar em Salvador",
   description: `Casas, coberturas e apartamentos de alto padrão no Horto Florestal, Barra, Pituba e Vilas do Atlântico. Curadoria de ${site.name}.`,
-  alternates: { canonical: "/imoveis" },
+  alternates: { canonical: pagePath("/imoveis") },
   openGraph: { url: "/imoveis", title: `Imóveis | ${site.name}` },
 };
 

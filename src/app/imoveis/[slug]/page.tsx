@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { getProperty, properties, relatedProperties } from "@/data/properties";
 import { formatPrice, typeLabel } from "@/lib/format";
 import { listingSchema } from "@/lib/schema";
-import { site } from "@/config/site";
+import { pagePath, site } from "@/config/site";
 import { PropertyHero } from "@/components/property/PropertyHero";
 import { PropertyGallery } from "@/components/property/PropertyGallery";
 import { PropertyAside, MobileVisitBar } from "@/components/property/PropertyCTA";
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return {
     title,
     description,
-    alternates: { canonical: `/imoveis/${p.slug}` },
+    alternates: { canonical: pagePath(`/imoveis/${p.slug}`) },
     openGraph: { type: "website", url: `/imoveis/${p.slug}`, title: `${p.title} | ${site.name}`, description, images: [{ url: og, width: 1200, height: 630, alt: p.images[0].alt }] },
   };
 }

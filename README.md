@@ -13,6 +13,18 @@ npm run build && npm start     # produção
 
 Requer Node 20 ou superior.
 
+## Publicar no GitHub Pages
+
+O workflow `.github/workflows/deploy.yml` gera a versão estática e publica sozinho a cada push na branch `main`.
+
+1. Suba o projeto para um repositório no GitHub.
+2. No repositório: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+3. Acompanhe em **Actions**. Quando ficar verde, o site estará em `https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/`.
+
+O subcaminho do repositório e a URL do site (usada em SEO, sitemap e Open Graph) são descobertos pelo próprio workflow. Com domínio próprio (Settings → Pages → Custom domain), o subcaminho some automaticamente.
+
+No GitHub Pages não há servidor, então as fotos do Unsplash são redimensionadas pelo próprio Unsplash (`src/lib/image-loader.ts`). Fora do Pages (Vercel ou `npm start`), nada muda.
+
 ## Personalizar para outro corretor
 
 | O que mudar | Onde |

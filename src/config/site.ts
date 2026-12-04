@@ -72,6 +72,12 @@ export const site = {
 
 export type Site = typeof site;
 
+/**
+ * Caminho de página no formato que a hospedagem espera: com barra no fim no
+ * GitHub Pages (trailingSlash), sem barra nos demais. Usado em canonical e sitemap.
+ */
+export const pagePath = (path: string) => (process.env.GITHUB_PAGES === "true" && !path.endsWith("/") ? `${path}/` : path);
+
 /** Links do menu. Âncoras (#) apontam para seções da página inicial. */
 export const nav = [
   { href: "/imoveis", label: "Imóveis" },
