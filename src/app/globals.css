@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+/*
+ * ============================================================================
+ *  CORES E TOKENS  ·  EDITAR AQUI
+ *  Direção "Noite de Salvador": quase preto quente, off-white e champanhe.
+ *  Para trocar a identidade, mude só estes valores; os componentes usam
+ *  as classes geradas (bg-ink, text-bone, text-champagne, border-line...).
+ *  Mantenha o contraste AA: texto `mute` sobre `ink` precisa ficar ≥ 4.5:1.
+ * ============================================================================
+ */
+@theme {
+  --color-ink: #0d0c0a; /* fundo principal */
+  --color-ink-2: #15130f; /* superfícies (cards, painéis) */
+  --color-ink-3: #201d17; /* superfícies elevadas */
+  --color-bone: #ede8df; /* texto principal */
+  --color-mute: #a7a093; /* texto secundário (≈7:1 sobre ink) */
+  --color-champagne: #cdb48a; /* acento */
+  --color-champagne-soft: #e4d4b4;
+  --color-line: rgb(237 232 223 / 0.14); /* linhas finas */
+
+  --ease-lux: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
+  --animate-pulse-ring: pulse-ring 2.4s var(--ease-out-expo) infinite;
+  --animate-scroll-line: scroll-line 2.2s var(--ease-lux) infinite;
+}
+
+@theme inline {
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+}
+
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+@keyframes scroll-line {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-bone);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    overflow-x: clip;
+    min-height: 100svh;
+  }
+  ::selection {
+    background: var(--color-champagne);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-champagne);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Preloader só na primeira visita da sessão (classe aplicada antes da hidratação) */
+html[data-intro="seen"] [data-preloader] {
+  display: none;
+}
+
+/* Cursor customizado: esconde o nativo apenas quando o customizado está ativo */
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
+html.has-custom-cursor input[type="text"],
+html.has-custom-cursor input[type="email"],
+html.has-custom-cursor textarea {
+  cursor: text !important;
+}
+
+/* Grão de filme: estático (não repinta), sobre tudo, sem capturar cliques */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Link de pular para o conteúdo */
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 300;
+  transform: translateY(-200%);
+  background: var(--color-champagne);
+  color: var(--color-ink);
+  padding: 0.75rem 1rem;
+  font-weight: 500;
+}
+.skip-link:focus {
+  transform: none;
+}
+
+/* Contorno de texto para o marquee */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(237 232 223 / 0.55);
+}
+
+/* Sliders do simulador */
+.range {
+  --p: 50%;
+  appearance: none;
+  width: 100%;
+  height: 44px; /* área de toque */
+  background: transparent;
+  cursor: pointer;
+}
+.range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: linear-gradient(to right, var(--color-champagne) var(--p), var(--color-line) var(--p));
+}
+.range::-moz-range-track {
+  height: 2px;
+  background: var(--color-line);
+}
+.range::-moz-range-progress {
+  height: 2px;
+  background: var(--color-champagne);
+}
+.range::-webkit-slider-thumb {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -10px;
+  border-radius: 999px;
+  background: var(--color-ink);
+  border: 2px solid var(--color-champagne);
+  transition: transform 0.3s var(--ease-out-expo);
+}
+.range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--color-ink);
+  border: 2px solid var(--color-champagne);
+}
+.range:active::-webkit-slider-thumb {
+  transform: scale(1.25);
+}
+.range:focus-visible {
+  outline: none;
+}
+.range:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px rgb(205 180 138 / 0.35);
+}
+.range:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 4px rgb(205 180 138 / 0.35);
+}
+
+/* Esconde a barra de rolagem de trilhos horizontais sem perder a rolagem */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* prefers-reduced-motion: corta animações e transições CSS */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
